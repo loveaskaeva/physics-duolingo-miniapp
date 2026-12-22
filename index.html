@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#58CC02">
+  <title>Duolingo Физика · 3 семестр — Спринт за 2 дня</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2358CC02'/%3E%3Ccircle cx='23' cy='28' r='9' fill='%23fff'/%3E%3Ccircle cx='41' cy='28' r='9' fill='%23fff'/%3E%3Ccircle cx='24' cy='28' r='4.5' fill='%23131F24'/%3E%3Ccircle cx='40' cy='28' r='4.5' fill='%23131F24'/%3E%3Cpolygon points='32,33 27,40 37,40' fill='%23FF9600'/%3E%3Cpath d='M16 48 Q32 56 48 48' stroke='%23D7FFB8' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="assets/katex.min.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Sticky Top Header -->
+    <header id="app-header" class="top-header">
+      <div class="course-switcher-wrap">
+        <button id="btn-course-switcher" class="course-pill" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="course-pill-icon" id="header-course-icon">⚡</span>
+          <span class="course-pill-label" id="header-course-label">Типовые (54)</span>
+          <span class="course-pill-chevron">▾</span>
+        </button>
+        <div id="course-dropdown" class="course-dropdown hidden" role="menu">
+          <div class="dropdown-title">Выбери курс</div>
+          <button class="course-option" data-course="tasks_typical" type="button" role="menuitem">
+            <span class="course-opt-icon">⚡</span>
+            <span class="course-opt-body">
+              <span class="course-opt-name">Типовые задачи (54)</span>
+              <span class="course-opt-desc">База экзамена: формула → числа</span>
+            </span>
+            <span class="course-opt-check">✓</span>
+          </button>
+          <button class="course-option" data-course="formulas_54" type="button" role="menuitem">
+            <span class="course-opt-icon">📐</span>
+            <span class="course-opt-body">
+              <span class="course-opt-name">54 формулы</span>
+              <span class="course-opt-desc">Тренажёр запоминания по 4 разделам</span>
+            </span>
+            <span class="course-opt-check">✓</span>
+          </button>
+          <button class="course-option" data-course="tasks_all" type="button" role="menuitem">
+            <span class="course-opt-icon">📚</span>
+            <span class="course-opt-body">
+              <span class="course-opt-name">Все задачи (246)</span>
+              <span class="course-opt-desc">Полный банк РГР 1, 3, 4 + экзамен</span>
+            </span>
+            <span class="course-opt-check">✓</span>
+          </button>
+          <button class="course-option" data-course="theory_short" type="button" role="menuitem">
+            <span class="course-opt-icon">🎯</span>
+            <span class="course-opt-body">
+              <span class="course-opt-name">Краткая теория (46)</span>
+              <span class="course-opt-desc">Определения, план ответа и схемы</span>
+            </span>
+            <span class="course-opt-check">✓</span>
+          </button>
+          <button class="course-option" data-course="theory_full" type="button" role="menuitem">
+            <span class="course-opt-icon">📖</span>
+            <span class="course-opt-body">
+              <span class="course-opt-name">Вся теория (46)</span>
+              <span class="course-opt-desc">Полные билеты, шаги и шпаргалки</span>
+            </span>
+            <span class="course-opt-check">✓</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-stats">
+        <button id="btn-stat-streak" class="stat-chip stat-streak" type="button" title="Серия дней">
+          <span>🔥</span><span id="hdr-streak">0</span>
+        </button>
+        <button id="btn-stat-xp" class="stat-chip stat-xp" type="button" title="Опыт XP">
+          <span>⚡</span><span id="hdr-xp">0</span>
+        </button>
+        <button id="btn-hearts" class="stat-chip stat-hearts" type="button" title="Сердца и режим">
+          <span>❤️</span><span id="hdr-hearts">∞</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main id="app-main" class="app-main">
+      <!-- Loading Indicator -->
+      <div id="loading-view" class="loading-view">
+        <div class="owl-loader" aria-hidden="true">🦉</div>
+        <div class="loading-title">Загружаем курс физики…</div>
+        <div class="loading-sub">Готовим 54 формулы и задачи к экзамену</div>
+      </div>
+
+      <!-- Tab 1: Path -->
+      <section id="tab-path" class="tab-panel hidden" data-panel="path"></section>
+
+      <!-- Tab 2: 2-Day Exam Sprint Plan -->
+      <section id="tab-plan" class="tab-panel hidden" data-panel="plan"></section>
+
+      <!-- Tab 3: Practice Hub -->
+      <section id="tab-practice" class="tab-panel hidden" data-panel="practice"></section>
+
+      <!-- Tab 4: Profile -->
+      <section id="tab-profile" class="tab-panel hidden" data-panel="profile"></section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Навигация">
+      <button class="nav-btn active" data-tab="path" type="button">
+        <span class="nav-icon">🗺️</span>
+        <span class="nav-label">Путь</span>
+      </button>
+      <button class="nav-btn" data-tab="plan" type="button">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">2 дня</span>
+      </button>
+      <button class="nav-btn" data-tab="practice" type="button">
+        <span class="nav-icon">🏋️</span>
+        <span class="nav-label">Практика</span>
+        <span id="nav-mistakes-dot" class="nav-badge hidden">0</span>
+      </button>
+      <button class="nav-btn" data-tab="profile" type="button">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">Профиль</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Full-Screen Duolingo Lesson Player Overlay -->
+  <div id="lesson-overlay" class="lesson-overlay hidden" role="dialog" aria-modal="true" aria-label="Урок"></div>
+
+  <!-- Reusable Sheet Modal (Hearts, Cheat Sheet, Exam Simulator, Confirmations) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-sheet" class="modal-sheet"></div>
+  </div>
+
+  <!-- Image Zoom Lightbox -->
+  <div id="img-lightbox" class="img-lightbox hidden" role="dialog" aria-modal="true" aria-label="Увеличенный рисунок">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Закрыть">✕</button>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="Физический рисунок">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-bar" class="toast-bar hidden" role="status" aria-live="polite"></div>
+
+  <script src="js/state.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/lesson_ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
